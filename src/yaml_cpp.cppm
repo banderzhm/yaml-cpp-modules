@@ -22,7 +22,25 @@ using ::YAML::Load;
 using ::YAML::LoadAll;
 using ::YAML::LoadFile;
 using ::YAML::Node;
-namespace NodeType = ::YAML::NodeType;
+
+/**
+ * @brief Stable facade classification for a YAML node.
+ */
+enum class node_kind
+{
+    undefined,
+    null,
+    scalar,
+    sequence,
+    map
+};
+
+/**
+ * @brief Classifies a YAML node without exposing yaml-cpp's nested enum.
+ * @param node YAML node to inspect.
+ * @return The stable facade node classification.
+ */
+auto kind_of(const Node& node) noexcept -> node_kind;
 
 /**
  * @brief Serializes a YAML node using yaml-cpp's native emitter.

@@ -12,6 +12,7 @@ service:
   port: 8080
 )");
         if (!document["service"] ||
+            yaml_cpp::kind_of(document["service"]) != yaml_cpp::node_kind::map ||
             document["service"]["name"].as<std::string>() != "orders" ||
             document["service"]["port"].as<int>() != 8080)
             return 1;

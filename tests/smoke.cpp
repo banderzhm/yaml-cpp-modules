@@ -1,4 +1,5 @@
-import std;
+#include <string>
+
 import yaml_cpp;
 
 auto main() -> int

@@ -30,6 +30,10 @@ fetches the pinned upstream `yaml-cpp-0.9.0` tag. Override the pinned revision
 with `YAML_CPP_MODULES_YAML_CPP_TAG` only after the three-platform CI matrix
 has passed.
 
+Standalone builds install both the facade package and a fetched yaml-cpp
+dependency. Embedders may set `YAML_CPP_MODULES_INSTALL=OFF` when their parent
+project does not export targets that retain the facade as a link dependency.
+
 ## Design
 
 - `src/yaml_cpp.cppm` is the only public module interface.

@@ -34,7 +34,7 @@ namespace NodeType = ::YAML::NodeType;
  * are intentionally kept out of the module surface. This stable function
  * avoids compiler-specific reachability behaviour for those operators.
  */
-export auto emit(const Node& document) -> std::string;
+auto emit(const Node& document) -> std::string;
 
 /** @brief yaml-cpp failures that callers may classify or handle. */
 using ::YAML::Exception;

@@ -8,10 +8,14 @@ include(CMakePackageConfigHelpers)
 
 option(YAML_CPP_MODULES_BUILD_TESTS "Build yaml-cpp module smoke tests" ON)
 option(YAML_CPP_MODULES_INSTALL "Install the yaml-cpp module facade" ${PROJECT_IS_TOP_LEVEL})
+option(YAML_CPP_MODULES_USE_SYSTEM_YAML_CPP
+    "Use an already installed yaml-cpp package instead of the pinned source" OFF)
 set(YAML_CPP_MODULES_YAML_CPP_TAG "yaml-cpp-0.9.0" CACHE STRING
     "Pinned upstream yaml-cpp tag or commit")
 
-find_package(yaml-cpp CONFIG QUIET)
+if(YAML_CPP_MODULES_USE_SYSTEM_YAML_CPP)
+    find_package(yaml-cpp CONFIG REQUIRED)
+endif()
 if(NOT TARGET yaml-cpp::yaml-cpp)
     if(YAML_CPP_MODULES_INSTALL)
         set(YAML_CPP_INSTALL ON CACHE BOOL "" FORCE)

@@ -47,5 +47,5 @@ project does not export targets that retain the facade as a link dependency.
 
 ## License
 
-This adapter is MIT licensed. yaml-cpp is a separate MIT dependency; see its
+This adapter is MITNC-1.0 licensed. yaml-cpp is a separate MIT dependency; see its
 upstream repository for its license and security process.
